@@ -1,0 +1,722 @@
+/* ═══════════════════════════════════════════════════════════════
+   elena-tuchkova-art-studio: тёплая палитра, мало акцентов на экране
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #f7f3ef;
+  --accent-light: #e8c4a9;
+  --copper: #c29681;
+  --neutral: #b9af91;
+  --green: #6d7969;
+  --text: #2b2b2b;
+  --text-muted: rgba(43, 43, 43, 0.58);
+  --white: #fff;
+  --shadow: rgba(43, 43, 43, 0.05);
+  --shadow-soft: rgba(43, 43, 43, 0.075);
+  --mat: #ebe6df;
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  position: relative;
+}
+
+/* Лёгкая «бумажная» фактура — тактильность без шума */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+  transition: color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+a:hover {
+  color: var(--copper);
+}
+
+.container {
+  width: min(1080px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.narrow {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(5rem, 12vw, 9rem) 0;
+}
+
+.section--tight {
+  padding: clamp(3.75rem, 8vw, 6rem) 0;
+}
+
+.section--muted {
+  background: linear-gradient(180deg, rgba(232, 196, 169, 0.06) 0%, transparent 78%);
+}
+
+.section--gallery {
+  padding-bottom: clamp(5.5rem, 13vw, 10rem);
+}
+
+.section__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  line-height: 1.22;
+  margin: 0 0 1.65rem;
+  letter-spacing: 0.02em;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.section__title--center {
+  text-align: center;
+}
+
+.section__subtitle {
+  text-align: center;
+  max-width: 36rem;
+  margin: -0.25rem auto 3.75rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.section__text {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.88;
+  max-width: 42rem;
+}
+
+.narrow .section__text {
+  margin-inline: auto;
+}
+
+/* ─── Header ─── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 243, 239, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(185, 175, 145, 0.18);
+  transition: box-shadow 0.45s var(--ease-out);
+}
+
+.header.is-scrolled {
+  box-shadow: 0 4px 24px var(--shadow);
+}
+
+.header__inner {
+  width: min(1080px, 100% - 2.5rem);
+  margin-inline: auto;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Логотип: если используете картинку, задайте .header__logo-img { height: 2rem; width: auto; } */
+.header__logo {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.header__logo:hover {
+  color: var(--green);
+}
+
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.header__burger span {
+  display: block;
+  height: 1px;
+  width: 1.35rem;
+  background: currentColor;
+  margin-inline: auto;
+  transition: transform 0.3s var(--ease), opacity 0.3s;
+}
+
+.header__burger[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.header__burger[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+/* ─── Hero — атмосфера «природа в металле»: тёплый оверлей, мягкий свет ─── */
+/* Фон: images/hero-bg.jpg — спокойное натуральное фото */
+.hero {
+  position: relative;
+  min-height: min(84vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(7rem, 19vw, 12rem) 0 clamp(6.5rem, 17vw, 10.5rem);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-color: #4a4540;
+  background-image:
+    linear-gradient(
+      155deg,
+      rgba(109, 121, 105, 0.42) 0%,
+      rgba(43, 43, 43, 0.52) 42%,
+      rgba(62, 52, 48, 0.62) 100%
+    ),
+    linear-gradient(
+      20deg,
+      rgba(194, 150, 129, 0.12) 0%,
+      transparent 45%
+    ),
+    url("images/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 38rem;
+  padding-inline: 1rem;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 6vw, 3.65rem);
+  line-height: 1.08;
+  margin: 0 0 1.65rem;
+  letter-spacing: 0.04em;
+  color: #faf8f5;
+  text-shadow: 0 2px 48px rgba(0, 0, 0, 0.32), 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.hero__lead {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.4vw, 1.22rem);
+  font-weight: 300;
+  color: rgba(250, 248, 245, 0.9);
+  line-height: 1.86;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 28px rgba(0, 0, 0, 0.22);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* ─── Коллекции — медленный ритм, без «витрины из трёх плиток» ─── */
+.collections {
+  list-style: none;
+  margin: 3.25rem auto 0;
+  padding: 0;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(185, 175, 145, 0.28);
+  border-bottom: 1px solid rgba(185, 175, 145, 0.28);
+}
+
+.collections__item {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-weight: 500;
+  text-align: left;
+  padding: 1.65rem 0;
+  border: none;
+  border-bottom: 1px solid rgba(185, 175, 145, 0.2);
+  background: transparent;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  transition: color 0.5s var(--ease-out), padding-left 0.5s var(--ease-out);
+}
+
+.collections__item:last-child {
+  border-bottom: none;
+}
+
+.collections__item:hover {
+  color: var(--green);
+  padding-left: 0.35rem;
+}
+
+/* ─── Галерея — как экспонат: паспарту, без «карточки товара» ─── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2.75rem, 6vw, 4.25rem);
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  overflow: visible;
+  transition:
+    box-shadow 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out);
+}
+
+.gallery-card:hover {
+  box-shadow: none;
+  transform: translateY(-6px);
+}
+
+.gallery-card__media {
+  overflow: hidden;
+  padding: clamp(0.65rem, 1.6vw, 1rem);
+  padding-bottom: clamp(0.65rem, 1.6vw, 1rem);
+  background: linear-gradient(168deg, var(--mat) 0%, #e3ddd4 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(43, 43, 43, 0.04);
+}
+
+.gallery-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+  filter: contrast(1.02) saturate(0.98);
+}
+
+.gallery-card:hover .gallery-card__media img {
+  transform: scale(1.04);
+}
+
+.gallery-card:hover .gallery-card__media {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 20px 48px rgba(43, 43, 43, 0.08),
+    0 8px 20px var(--shadow-soft);
+}
+
+.gallery-card__body {
+  padding: 1.5rem 0.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.gallery-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+}
+
+.gallery-card__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.gallery-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(185, 175, 145, 0.22);
+}
+
+/* Цена: видна, но не доминирует */
+.gallery-card__price {
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(43, 43, 43, 0.34);
+}
+
+/* Статусы — мягкие бейджи, без агрессии */
+.gallery-card__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.gallery-card__status--available {
+  color: var(--green);
+  background: rgba(109, 121, 105, 0.09);
+  border-color: rgba(109, 121, 105, 0.22);
+}
+
+.gallery-card__status--sold {
+  color: rgba(43, 43, 43, 0.48);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(185, 175, 145, 0.38);
+}
+
+.gallery-card__status--sample {
+  color: #8f6f5e;
+  background: rgba(194, 150, 129, 0.12);
+  border-color: rgba(194, 150, 129, 0.28);
+}
+
+/* ─── Стоимость список ─── */
+.pricing-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.pricing-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgba(185, 175, 145, 0.18);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.pricing-list li:last-child {
+  border-bottom: none;
+}
+
+.pricing-list__label {
+  color: var(--text-muted);
+}
+
+.pricing-list__value {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* ─── CTA ─── */
+.cta {
+  text-align: center;
+  padding: clamp(5rem, 12vw, 7rem) 0;
+}
+
+.cta__inner {
+  max-width: 32rem;
+}
+
+.cta__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+  font-weight: 500;
+  margin: 0 0 1.15rem;
+  letter-spacing: 0.03em;
+}
+
+.cta__text {
+  margin: 0 0 2rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.82;
+}
+
+.cta__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    background 0.45s var(--ease-out),
+    color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(43, 43, 43, 0.14);
+}
+
+.btn--ghost:hover {
+  background: rgba(109, 121, 105, 0.06);
+  border-color: rgba(109, 121, 105, 0.45);
+  color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--shadow-soft);
+}
+
+.btn--ghost:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ─── Контакты ─── */
+.section--contacts {
+  padding-bottom: clamp(4rem, 10vw, 6.5rem);
+}
+
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  justify-content: center;
+  max-width: 40rem;
+  margin: 1.5rem auto 0;
+}
+
+.contact-bar__link {
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.55rem 0.95rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.contact-bar__link:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+/* ─── Footer ─── */
+.footer {
+  padding: 2.75rem 0 3rem;
+  border-top: 1px solid rgba(185, 175, 145, 0.2);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.footer__brand {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+.footer__note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  max-width: 22rem;
+  line-height: 1.7;
+}
+
+.footer__up {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.footer__up:hover {
+  color: var(--green);
+}
+
+/* ─── Появление при скролле — медленный, «галерейный» ритм ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.15s var(--ease-out), transform 1.15s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Адаптив ─── */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header__burger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    background: rgba(247, 243, 239, 0.97);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1.25rem 1.75rem;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(185, 175, 145, 0.25);
+    transform: translateY(-120%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.4s var(--ease), opacity 0.35s, visibility 0.35s;
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav a {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .gallery-card,
+  .gallery-card__media img,
+  .collections__item,
+  .btn--ghost,
+  .contact-bar__link {
+    transition: none;
+  }
+
+  .gallery-card:hover,
+  .btn--ghost:hover,
+  .contact-bar__link:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .gallery-card:hover .gallery-card__media {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+      0 1px 0 rgba(43, 43, 43, 0.04);
+  }
+
+  .collections__item:hover {
+    padding-left: 0;
+  }
+}

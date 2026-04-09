@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Мастерская Елены Тучковой — украшения и декор из меди и натуральных камней." />
+  <title>Мастерская Елены Тучковой</title>
+  <!-- Шрифты: Cormorant Garamond + Source Sans 3 (редакционная пара под скилл elena-tuchkova-art-studio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    change links here — те же URL в CTA и в блоке «Связь» ниже
+    ═══════════════════════════════════════════════════════════════
+    ЗАМЕНИ ССЫЛКИ ЗДЕСЬ (скопируй в href кнопок в секции контактов и CTA)
+    WhatsApp:   https://wa.me/79255171955  (код страны без +, только цифры)
+    Telegram:   https://t.me/username
+    MAX:        https://max.ru/u/...        (укажите вашу ссылку из приложения MAX)
+    Телефон:    tel:+79255171955
+    VK:         https://vk.com/...
+    ═══════════════════════════════════════════════════════════════
+  -->
+
+  <header class="header" id="top">
+    <div class="header__inner">
+      <!-- ЗДЕСЬ МЕНЯЕТСЯ ЛОГОТИП: замените текст на <img src="images/logo.svg" alt="Мастерская Елены Тучковой" class="header__logo-img" /> -->
+      <a href="#top" class="header__logo" aria-label="На главную">Е. Тучкова</a>
+
+      <button type="button" class="header__burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#philosophy">Философия</a>
+        <a href="#collections">Коллекции</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#unique">Уникальность</a>
+        <a href="#how">Как приобрести</a>
+        <a href="#about">О мастерской</a>
+        <a href="#where">Где найти</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__content reveal">
+        <!-- ЗДЕСЬ МЕНЯЕТСЯ ТЕКСТ HERO -->
+        <h1 class="hero__title">Созданы природой, сохранены в металле</h1>
+        <p class="hero__lead">Украшения и предметы декора, в которых сохраняется фактура и характер природных материалов.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="philosophy">
+      <div class="container narrow reveal">
+        <!-- ЗДЕСЬ МЕНЯЕТСЯ ТЕКСТ ФИЛОСОФИИ -->
+        <h2 class="section__title">Место, где природа рассказывает свои истории в меди</h2>
+        <p class="section__text">В основе каждой работы — природная форма: лист, фактура, камень. Процесс позволяет сохранить её в металле, не теряя деталей. Поэтому каждая вещь существует в единственном экземпляре.</p>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="container reveal">
+        <h2 class="section__title section__title--center">Коллекции</h2>
+        <ul class="collections">
+          <!-- ЗДЕСЬ МЕНЯЕТСЯ СПИСОК КОЛЛЕКЦИЙ -->
+          <li class="collections__item">Украшения из меди</li>
+          <li class="collections__item">Украшения из натуральных камней</li>
+          <li class="collections__item">Декор для дома</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--gallery" id="gallery">
+      <div class="container reveal">
+        <h2 class="section__title section__title--center">Галерея работ</h2>
+        <p class="section__subtitle">Каждое изделие — отдельная история. Цены ориентировочные; актуальность уточняйте в сообщении.</p>
+
+        <div class="gallery-grid">
+          <!-- duplicate this block to add item — скопируйте <article class="gallery-card">…</article> целиком -->
+          <!-- Статусы: класс .gallery-card__status--available | --sold | --sample + текст внутри span -->
+
+          <article class="gallery-card">
+            <div class="gallery-card__media">
+              <!-- change image here — например images/work-01.jpg -->
+              <img src="images/placeholder.svg" alt="Кулон «Лист, медь»" width="800" height="1000" loading="lazy" />
+            </div>
+            <div class="gallery-card__body">
+              <h3 class="gallery-card__title"><!-- change title here -->Кулон «Лист, медь»</h3>
+              <p class="gallery-card__desc"><!-- change description here -->Гальванопластика по натуральному листу, патина.</p>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__price"><!-- change price here -->3 200 ₽</span>
+                <span class="gallery-card__status gallery-card__status--available"><!-- change status here (класс + текст) -->В наличии</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-card__media">
+              <!-- change image here -->
+              <img src="images/placeholder.svg" alt="Серьги с агатом" width="800" height="1000" loading="lazy" />
+            </div>
+            <div class="gallery-card__body">
+              <h3 class="gallery-card__title"><!-- change title here -->Серьги с агатом</h3>
+              <p class="gallery-card__desc"><!-- change description here -->Натуральный камень, медь, ручная обработка.</p>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__price"><!-- change price here -->4 500 ₽</span>
+                <span class="gallery-card__status gallery-card__status--sold"><!-- change status here -->Продано</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-card__media">
+              <!-- change image here -->
+              <img src="images/placeholder.svg" alt="Декоративная ветвь" width="800" height="1000" loading="lazy" />
+            </div>
+            <div class="gallery-card__body">
+              <h3 class="gallery-card__title"><!-- change title here -->Декоративная ветвь</h3>
+              <p class="gallery-card__desc"><!-- change description here -->Объект для интерьера, единичный экземпляр.</p>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__price"><!-- change price here -->от 6 800 ₽</span>
+                <span class="gallery-card__status gallery-card__status--sample"><!-- change status here -->Пример</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-card__media">
+              <!-- change image here -->
+              <img src="images/placeholder.svg" alt="Браслет «Камень и линия»" width="800" height="1000" loading="lazy" />
+            </div>
+            <div class="gallery-card__body">
+              <h3 class="gallery-card__title"><!-- change title here -->Браслет «Камень и линия»</h3>
+              <p class="gallery-card__desc"><!-- change description here -->Натуральные минералы, лаконичная форма.</p>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__price"><!-- change price here -->2 800 ₽</span>
+                <span class="gallery-card__status gallery-card__status--available"><!-- change status here -->В наличии</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="pricing">
+      <div class="container narrow reveal">
+        <h2 class="section__title">Стоимость</h2>
+        <!-- ЗДЕСЬ МЕНЯЕТСЯ ТЕКСТ И ЦЕНЫ ОРИЕНТИРОВ -->
+        <ul class="pricing-list">
+          <li><span class="pricing-list__label">Украшения</span><span class="pricing-list__value">от 2 000 до 5 000 ₽</span></li>
+          <li><span class="pricing-list__label">Декор</span><span class="pricing-list__value">от 5 000 ₽ и выше</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="unique">
+      <div class="container narrow reveal">
+        <h2 class="section__title">Повторить точно — невозможно</h2>
+        <p class="section__text">Можно приблизиться к форме, настроению, композиции. Но каждая работа зависит от исходного материала и проходит свой путь. Поэтому даже близкие изделия всегда различаются.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="how">
+      <div class="container narrow reveal">
+        <h2 class="section__title">Как приобрести</h2>
+        <p class="section__text">Вы можете выбрать изделие из наличия или написать, чтобы увидеть актуальные варианты. Также можно обсудить работу, близкую по характеру.</p>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="about">
+      <div class="container narrow reveal">
+        <h2 class="section__title">Мастерская Елены Тучковой</h2>
+        <p class="section__text">Я работаю с медью и природными материалами, сохраняя их форму и фактуру. В процессе важны внимание к деталям и точность.</p>
+      </div>
+    </section>
+
+    <section class="section" id="where">
+      <div class="container narrow reveal">
+        <h2 class="section__title">Где найти</h2>
+        <!-- ЗДЕСЬ МЕНЯЕТСЯ АДРЕС / ГОРОД / ЯРМАРКИ -->
+        <p class="section__text">Актуальные точки встречи и участие в ярмарках публикую в соцсетях и по запросу в сообщении.</p>
+      </div>
+    </section>
+
+    <section class="section cta" id="cta">
+      <div class="container cta__inner reveal">
+        <h2 class="cta__title">Выберите своё</h2>
+        <p class="cta__text">Напишите — покажем, что есть сейчас или обсудим вариант.</p>
+        <div class="cta__links">
+          <!-- Подставьте href из блока «ЗАМЕНИ ССЫЛКИ ЗДЕСЬ» в начале файла -->
+          <a class="btn btn--ghost" href="https://wa.me/79255171955" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn--ghost" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="btn btn--ghost" href="#" target="_blank" rel="noopener noreferrer">MAX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contacts" id="contacts">
+      <div class="container reveal">
+        <h2 class="section__title section__title--center">Связь</h2>
+        <!-- change links here — WhatsApp, Telegram, MAX, tel, VK -->
+        <div class="contact-bar">
+          <a class="contact-bar__link" href="https://wa.me/79255171955" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="contact-bar__link" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="contact-bar__link" href="#" target="_blank" rel="noopener noreferrer">MAX</a>
+          <a class="contact-bar__link" href="tel:+79255171955">Позвонить</a>
+          <a class="contact-bar__link" href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand">Мастерская Елены Тучковой</p>
+      <p class="footer__note">Галерея авторских работ. Не является интернет-магазином.</p>
+      <a href="#top" class="footer__up">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
